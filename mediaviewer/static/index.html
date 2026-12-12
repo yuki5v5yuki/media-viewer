@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>メディアビューア</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- フォルダ未選択のとき -->
+<section id="start" hidden>
+  <div class="start-box">
+    <h1>メディアビューア</h1>
+    <p class="muted">フォルダを選ぶと、中のフォルダの画像・動画を全部まとめて順番に見られます。</p>
+    <button id="choose" class="primary">フォルダを選ぶ…</button>
+    <form id="pathForm">
+      <input id="pathInput" placeholder="またはフォルダの場所を貼り付け（/Users/… ）" spellcheck="false">
+      <button type="submit">開く</button>
+    </form>
+    <div id="startMsg" class="muted"></div>
+    <h2 id="recentTitle" hidden>最近見たフォルダ</h2>
+    <ul id="recent"></ul>
+  </div>
+</section>
+
+<!-- ビューア -->
+<section id="app" hidden>
+  <header id="bar">
+    <button id="tocBtn" title="目次 (T)">☰</button>
+    <div id="where">
+      <div id="rootName"></div>
+      <div id="chapterName" class="muted"></div>
+    </div>
+    <div id="pos" class="muted"></div>
+    <div class="seg" role="group">
+      <button id="modeScroll" title="縦読み (V)">縦読み</button>
+      <button id="modeSingle" title="1枚ずつ (V)">1枚ずつ</button>
+    </div>
+    <label id="widthBox" title="縦読みの幅">幅 <input id="width" type="range" min="360" max="2000" step="20"></label>
+    <button id="fullBtn" title="全画面 (F)">⛶</button>
+    <button id="menuBtn" title="その他">…</button>
+    <div id="menu" hidden>
+      <button data-act="choose">別のフォルダを開く…</button>
+      <button data-act="home">最近のフォルダ一覧</button>
+      <button data-act="rescan">フォルダを読み直す</button>
+      <button data-act="reveal">今の画像を Finder で表示</button>
+      <button data-act="help">キー操作</button>
+      <button data-act="quit">ビューアを終了</button>
+    </div>
+    <div id="progress"><div id="progressFill"></div></div>
+  </header>
+
+  <aside id="toc">
+    <div id="tocHead">
+      <span>目次</span>
+      <button id="orderBtn" class="small">並べ替え</button>
+    </div>
+    <div id="orderBar" hidden>
+      <button id="orderSave" class="small primary">この順で保存</button>
+      <button id="orderReset" class="small">自然順に戻す</button>
+      <button id="orderCancel" class="small">やめる</button>
+    </div>
+    <ol id="tocList"></ol>
+  </aside>
+
+  <main id="scroll"></main>
+
+  <div id="single" hidden>
+    <div id="singleStage"></div>
+    <div id="singleCaption" class="muted"></div>
+  </div>
+
+  <div id="help" hidden>
+    <div class="help-box">
+      <h2>キー操作</h2>
+      <table>
+        <tr><td>V</td><td>縦読み ⇄ 1枚ずつ</td></tr>
+        <tr><td>→ / ←</td><td>次 / 前の画像（縦読みでは1枚分飛ぶ）</td></tr>
+        <tr><td>Space / Shift+Space</td><td>次 / 前（1枚ずつ）・1画面分スクロール（縦読み）</td></tr>
+        <tr><td>] / [</td><td>次 / 前のフォルダ</td></tr>
+        <tr><td>F</td><td>全画面</td></tr>
+        <tr><td>T</td><td>目次を出す / しまう</td></tr>
+        <tr><td>Home / End</td><td>最初 / 最後</td></tr>
+        <tr><td>クリック</td><td>1枚ずつ: 画面の右側で次、左側で前</td></tr>
+      </table>
+      <button id="helpClose">閉じる</button>
+    </div>
+  </div>
+  <div id="toast" hidden></div>
+</section>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
